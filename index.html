@@ -46,7 +46,7 @@
         }
     </style>
 </head>
-<body>
+<body class="pb-16">
     <div class="min-h-screen">
         <!-- Header -->
         <header class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg">
@@ -56,7 +56,10 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
-                        <h1 class="text-2xl font-bold">MediTrack</h1>
+                        <div>
+                            <h1 class="text-2xl font-bold">MediTrack</h1>
+                            <p class="text-sm text-blue-200">John Smith, 77 yo male | Hypertension, Diabetes</p>
+                        </div>
                     </div>
                     <div class="relative">
                         <button id="notificationBtn" class="p-2 rounded-full hover:bg-blue-600 focus:outline-none">
@@ -85,7 +88,7 @@
                             </div>
                             <div>
                                 <p class="text-sm text-gray-600">Total Medications</p>
-                                <p class="text-xl font-bold text-gray-800" id="totalMedications">5</p>
+                                <p class="text-xl font-bold text-gray-800" id="totalMedications">2</p>
                             </div>
                         </div>
                     </div>
@@ -98,7 +101,7 @@
                             </div>
                             <div>
                                 <p class="text-sm text-gray-600">Taken Today</p>
-                                <p class="text-xl font-bold text-gray-800" id="takenToday">2/5</p>
+                                <p class="text-xl font-bold text-gray-800" id="takenToday">0/2</p>
                             </div>
                         </div>
                     </div>
@@ -111,7 +114,7 @@
                             </div>
                             <div>
                                 <p class="text-sm text-gray-600">Upcoming</p>
-                                <p class="text-xl font-bold text-gray-800" id="upcomingMeds">3</p>
+                                <p class="text-xl font-bold text-gray-800" id="upcomingMeds">2</p>
                             </div>
                         </div>
                     </div>
@@ -131,12 +134,12 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="medicationList">
-                    <!-- Medication 1 -->
+                    <!-- Medication 1: Lisinopril -->
                     <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
                         <div class="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4">
                             <div class="flex justify-between items-center">
                                 <h3 class="text-lg font-semibold text-white">Lisinopril</h3>
-                                <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">Blood Pressure</span>
+                                <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">Hypertension</span>
                             </div>
                         </div>
                         <div class="p-6">
@@ -167,7 +170,7 @@
                         </div>
                     </div>
 
-                    <!-- Medication 2 -->
+                    <!-- Medication 2: Metformin -->
                     <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
                         <div class="bg-gradient-to-r from-purple-500 to-purple-600 px-6 py-4">
                             <div class="flex justify-between items-center">
@@ -183,114 +186,6 @@
                                 </div>
                                 <div>
                                     <p class="text-sm text-gray-600">Next Dose</p>
-                                    <p class="font-medium">12:30 PM</p>
-                                </div>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <span class="text-sm text-gray-600">With lunch</span>
-                                </div>
-                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Metformin">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="pill-icon h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    Mark as Taken
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Medication 3 -->
-                    <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
-                        <div class="bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-4">
-                            <div class="flex justify-between items-center">
-                                <h3 class="text-lg font-semibold text-white">Atorvastatin</h3>
-                                <span class="bg-pink-200 text-pink-800 text-xs px-2 py-1 rounded-full font-medium">Cholesterol</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-center mb-4">
-                                <div>
-                                    <p class="text-sm text-gray-600">Dosage</p>
-                                    <p class="font-medium">20mg, Once daily</p>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-600">Next Dose</p>
-                                    <p class="font-medium">9:00 PM</p>
-                                </div>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <span class="text-sm text-gray-600">Before bedtime</span>
-                                </div>
-                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Atorvastatin">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="pill-icon h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    Mark as Taken
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Medication 4 -->
-                    <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
-                        <div class="bg-gradient-to-r from-green-500 to-green-600 px-6 py-4">
-                            <div class="flex justify-between items-center">
-                                <h3 class="text-lg font-semibold text-white">Levothyroxine</h3>
-                                <span class="bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full font-medium">Thyroid</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-center mb-4">
-                                <div>
-                                    <p class="text-sm text-gray-600">Dosage</p>
-                                    <p class="font-medium">75mcg, Once daily</p>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-600">Next Dose</p>
-                                    <p class="font-medium">7:00 AM</p>
-                                </div>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <span class="text-sm text-gray-600">Empty stomach</span>
-                                </div>
-                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Levothyroxine">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="pill-icon h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    Mark as Taken
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Medication 5 -->
-                    <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
-                        <div class="bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-4">
-                            <div class="flex justify-between items-center">
-                                <h3 class="text-lg font-semibold text-white">Vitamin D</h3>
-                                <span class="bg-amber-200 text-amber-800 text-xs px-2 py-1 rounded-full font-medium">Supplement</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex justify-between items-center mb-4">
-                                <div>
-                                    <p class="text-sm text-gray-600">Dosage</p>
-                                    <p class="font-medium">1000 IU, Once daily</p>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-600">Next Dose</p>
                                     <p class="font-medium">8:00 AM</p>
                                 </div>
                             </div>
@@ -301,7 +196,7 @@
                                     </svg>
                                     <span class="text-sm text-gray-600">With breakfast</span>
                                 </div>
-                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Vitamin D">
+                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Metformin">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="pill-icon h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -321,6 +216,121 @@
                 </div>
             </div>
         </main>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="container mx-auto px-4 py-8 hidden">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">User Profile</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center space-x-6">
+                    <img class="h-24 w-24 rounded-full" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User avatar">
+                    <div>
+                        <h3 class="text-xl font-bold">John Smith</h3>
+                        <p class="text-gray-600">77 years old, Male</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Conditions</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Hypertension</li>
+                        <li>Diabetes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medications Page -->
+        <div id="medications-page" class="container mx-auto px-4 py-8 hidden">
+             <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-800">Your Medications</h2>
+                    <button id="addMedicationBtnPage" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Add Medication
+                    </button>
+                </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="medicationListPage">
+                    <!-- Medication 1: Lisinopril -->
+                    <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-white">Lisinopril</h3>
+                                <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">Hypertension</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <p class="text-sm text-gray-600">Dosage</p>
+                                    <p class="font-medium">10mg, Once daily</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Next Dose</p>
+                                    <p class="font-medium">8:00 AM</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span class="text-sm text-gray-600">With breakfast</span>
+                                </div>
+                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Lisinopril">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="pill-icon h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Mark as Taken
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medication 2: Metformin -->
+                    <div class="medication-card bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-purple-600 px-6 py-4">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-white">Metformin</h3>
+                                <span class="bg-purple-200 text-purple-800 text-xs px-2 py-1 rounded-full font-medium">Diabetes</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <p class="text-sm text-gray-600">Dosage</p>
+                                    <p class="font-medium">500mg, Twice daily</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Next Dose</p>
+                                    <p class="font-medium">8:00 AM</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span class="text-sm text-gray-600">With breakfast</span>
+                                </div>
+                                <button class="take-med-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg flex items-center transition duration-300" data-med="Metformin">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="pill-icon h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Mark as Taken
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings-page" class="container mx-auto px-4 py-8 hidden">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Settings</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <p>Settings page content goes here.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Add Medication Modal -->
@@ -484,6 +494,55 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            const mainPage = document.querySelector('main');
+            const profilePage = document.getElementById('profile-page');
+            const medicationsPage = document.getElementById('medications-page');
+            const settingsPage = document.getElementById('settings-page');
+
+            const homeBtn = document.getElementById('home-btn');
+            const profileBtn = document.getElementById('profile-btn');
+            const medicationsBtn = document.getElementById('medications-btn');
+            const settingsBtn = document.getElementById('settings-btn');
+
+            function hideAllPages() {
+                mainPage.classList.add('hidden');
+                profilePage.classList.add('hidden');
+                medicationsPage.classList.add('hidden');
+                settingsPage.classList.add('hidden');
+            }
+
+            function setActiveButton(activeBtn) {
+                [homeBtn, profileBtn, medicationsBtn, settingsBtn].forEach(btn => {
+                    btn.classList.remove('text-blue-600');
+                    btn.classList.add('text-gray-500');
+                });
+                activeBtn.classList.remove('text-gray-500');
+                activeBtn.classList.add('text-blue-600');
+            }
+
+            homeBtn.addEventListener('click', () => {
+                hideAllPages();
+                mainPage.classList.remove('hidden');
+                setActiveButton(homeBtn);
+            });
+
+            profileBtn.addEventListener('click', () => {
+                hideAllPages();
+                profilePage.classList.remove('hidden');
+                setActiveButton(profileBtn);
+            });
+
+            medicationsBtn.addEventListener('click', () => {
+                hideAllPages();
+                medicationsPage.classList.remove('hidden');
+                setActiveButton(medicationsBtn);
+            });
+
+            settingsBtn.addEventListener('click', () => {
+                hideAllPages();
+                settingsPage.classList.remove('hidden');
+                setActiveButton(settingsBtn);
+            });
             // Initialize activity log
             const activityLog = document.getElementById('activityLog');
             const medicationList = document.getElementById('medicationList');
@@ -527,7 +586,7 @@
             ];
             
             // Track medication count and taken count
-            let medicationCount = 5;
+            let medicationCount = 2;
             let takenCount = 0;
             
             // Update dashboard stats
@@ -778,15 +837,99 @@
             }
             
             // Add some initial activity items
-            addActivityItem("Vitamin D marked as taken");
-            addActivityItem("Lisinopril marked as taken");
             
             // Initialize stats
-            takenCount = 2; // Initial taken count
             updateStats();
+
+            function checkMissedDoses() {
+                const now = new Date();
+                const medications = [
+                    { name: 'Lisinopril', time: '08:00' },
+                    { name: 'Metformin', time: '08:00' },
+                    { name: 'Metformin', time: '20:00' }
+                ];
+
+                medications.forEach(med => {
+                    const medTime = new Date(now.toDateString() + ' ' + med.time);
+                    const diff = now - medTime;
+                    const hours = diff / (1000 * 60 * 60);
+
+                    // If it's more than 2 hours past the medication time and it's not taken yet
+                    if (hours > 2 && !isTaken(med.name)) {
+                        addMissedDoseNotification(med.name, med.time);
+                    }
+                });
+            }
+
+            function isTaken(medName) {
+                const medButton = document.querySelector(`.take-med-btn[data-med="${medName}"]`);
+                return medButton && medButton.classList.contains('bg-green-100');
+            }
+
+            function addMissedDoseNotification(medName, medTime) {
+                const notificationModal = document.getElementById('notificationModal');
+                const notificationContent = notificationModal.querySelector('.space-y-4');
+
+                // Check if the notification already exists
+                if (notificationContent.querySelector(`[data-med-name="${medName}"]`)) {
+                    return;
+                }
+
+                const notificationItem = document.createElement('div');
+                notificationItem.className = 'flex items-start p-3 bg-red-50 rounded-lg';
+                notificationItem.setAttribute('data-med-name', medName);
+                notificationItem.innerHTML = `
+                    <div class="bg-red-100 rounded-full p-2 mr-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800">Missed Dose: ${medName}</p>
+                        <p class="text-sm text-gray-600">You missed your dose of ${medName} at ${medTime}.</p>
+                    </div>
+                `;
+                notificationContent.appendChild(notificationItem);
+
+                // Show notification badge
+                const notificationBadge = document.querySelector('.notification-badge');
+                notificationBadge.classList.remove('hidden');
+                notificationBadge.textContent = notificationContent.children.length;
+            }
+
+            setInterval(checkMissedDoses, 60000); // Check every minute
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9524cb8fe3d8a933',t:'MTc1MDM1NDY1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9524cb8fe3d8a933',t:'MTc1MDM1NDY1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+    <!-- Bottom Navigation Menu -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white shadow-lg flex justify-around">
+        <a href="#" id="home-btn" class="flex flex-col items-center justify-center w-full pt-2 pb-1 text-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1V10a1 1 0 00-1-1H7a1 1 0 00-1 1v10a1 1 0 001 1h2a1 1 0 001-1v-5a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 001 1h2a1 1 0 001-1V10a1 1 0 00-1-1h-3a1 1 0 00-1 1v5" />
+            </svg>
+            <span class="text-xs">Home</span>
+        </a>
+        <a href="#" id="profile-btn" class="flex flex-col items-center justify-center w-full pt-2 pb-1 text-gray-500 hover:text-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span class="text-xs">Profile</span>
+        </a>
+        <a href="#" id="medications-btn" class="flex flex-col items-center justify-center w-full pt-2 pb-1 text-gray-500 hover:text-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <span class="text-xs">Medications</span>
+        </a>
+        <a href="#" id="settings-btn" class="flex flex-col items-center justify-center w-full pt-2 pb-1 text-gray-500 hover:text-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-xs">Settings</span>
+        </a>
+    </nav>
+</body>
 
 <!-- Footer -->
         <footer class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg">
